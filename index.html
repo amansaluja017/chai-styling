@@ -3,14 +3,846 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Chai Tailwind - CSS Showcase & Playground</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #f8f9fa;
+            --secondary-bg: #ffffff;
+            --accent-soft: #e8f0f8;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-color: #e0e6ed;
+            --accent-color: #6c8fbf;
+            --accent-light: #a8c5e0;
+            --success-color: #7cb342;
+            --warning-color: #ffb74d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8eef5 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--secondary-bg);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-badge {
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--secondary-bg);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-color) 0%, #8ca8d6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            background: var(--secondary-bg);
+            padding: 0 1rem;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-dark);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            background: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Showcase Grid */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .showcase-card {
+            background: var(--accent-soft);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(108, 143, 191, 0.12);
+        }
+
+        .showcase-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .showcase-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .example-box {
+            background: var(--secondary-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            overflow-x: auto;
+        }
+
+        /* Playground */
+        .playground {
+            background: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .playground h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-size: 1.3rem;
+        }
+
+        .playground-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .control-section {
+            border-right: 2px solid var(--border-color);
+            padding-right: 2rem;
+        }
+
+        .preview-section {
+            padding-left: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .playground-content {
+                grid-template-columns: 1fr;
+            }
+
+            .control-section {
+                border-right: none;
+                border-bottom: 2px solid var(--border-color);
+                padding-right: 0;
+                padding-bottom: 2rem;
+            }
+
+            .preview-section {
+                padding-left: 0;
+            }
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .control-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: border-color 0.3s ease;
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(108, 143, 191, 0.1);
+        }
+
+        .control-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: var(--secondary-bg);
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .control-select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .color-picker {
+            width: 100%;
+            height: 40px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .preview-box {
+            background: var(--accent-soft);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px dashed var(--border-color);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .preview-content {
+            background: var(--secondary-bg);
+            padding: 1.5rem;
+            border-radius: 6px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 1rem;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: #a8c5e0;
+        }
+
+        /* Properties Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .property-item {
+            background: var(--primary-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .property-item strong {
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-item span {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            margin-top: 2rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Spacing Utilities Demo */
+        .spacing-demo {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .spacing-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .spacing-box {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            border-radius: 4px;
+        }
+
+        /* Typography Demo */
+        .typography-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .typo-example {
+            padding: 1rem;
+            background: var(--accent-soft);
+            border-radius: 6px;
+        }
+
+        .typo-example strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+            font-size: 0.85rem;
+        }
+
+        .typo-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+    </style>
 </head>
-<body class="chai-bg-black chai-m-0 chai-p-0 chai-font-12 chai-text-white">
-    <section class="chai-bg-gray-800 chai-p-4 chai-text-red chai-m-1 chai-flex chai-flexDir-column chai-items-center chai-justify-center">
-        <h1 class="chai-text-white chai-font-10">Chai Tailwind</h1>
-        <h3 class="chai-font-4">Welcome to Chai Tailwind!</h3>
-    </section>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <h1>🍵 Chai Tailwind</h1>
+            <div class="navbar-badge">Interactive Showcase & Playground</div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h2>Modern CSS Styling Framework</h2>
+            <p>Explore Chai Tailwind's powerful CSS utilities with our interactive showcase and playground</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="showcase">Showcase</button>
+            <button class="tab-btn" data-tab="properties">Properties</button>
+            <button class="tab-btn" data-tab="playground">Playground</button>
+        </div>
+
+        <!-- Showcase Tab -->
+        <div id="showcase" class="tab-content active">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-dark);">Chai CSS in Action</h3>
+            
+            <!-- Typography Showcase -->
+            <div class="showcase-grid">
+                <div class="showcase-card">
+                    <h3>Font Size</h3>
+                    <p>Control typography with font utility classes</p>
+                    <div class="typography-demo">
+                        <div class="typo-example">
+                            <strong>font-8</strong>
+                            <div style="font-size: 80px; line-height: 1; margin: 0.5rem 0;">Aa</div>
+                            <div class="typo-label">80px (8 × 10px)</div>
+                        </div>
+                        <div class="typo-example">
+                            <strong>font-4</strong>
+                            <div style="font-size: 40px; margin: 0.5rem 0;">Aa</div>
+                            <div class="typo-label">40px (4 × 10px)</div>
+                        </div>
+                        <div class="typo-example">
+                            <strong>font-2</strong>
+                            <div style="font-size: 20px; margin: 0.5rem 0;">Aa</div>
+                            <div class="typo-label">20px (2 × 10px)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <h3>Colors</h3>
+                    <p>Vibrant and soft color palette</p>
+                    <div class="properties-grid">
+                        <div style="background: #000; height: 50px; border-radius: 6px; display: flex; align-items: flex-end; padding: 0.5rem;">
+                            <span style="color: white; font-size: 0.75rem;">black</span>
+                        </div>
+                        <div style="background: #f0f0f0; height: 50px; border-radius: 6px; border: 1px solid var(--border-color); display: flex; align-items: flex-end; padding: 0.5rem;">
+                            <span style="color: var(--text-dark); font-size: 0.75rem;">gray-100</span>
+                        </div>
+                        <div style="background: var(--accent-color); height: 50px; border-radius: 6px; display: flex; align-items: flex-end; padding: 0.5rem;">
+                            <span style="color: white; font-size: 0.75rem;">primary</span>
+                        </div>
+                        <div style="background: #7cb342; height: 50px; border-radius: 6px; display: flex; align-items: flex-end; padding: 0.5rem;">
+                            <span style="color: white; font-size: 0.75rem;">success</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <h3>Spacing</h3>
+                    <p>Consistent padding and margin utilities</p>
+                    <div class="spacing-demo">
+                        <div class="spacing-item">
+                            <div class="spacing-box" style="width: 20px;"></div>
+                            <span>p-1: 10px</span>
+                        </div>
+                        <div class="spacing-item">
+                            <div class="spacing-box" style="width: 40px;"></div>
+                            <span>p-2: 20px</span>
+                        </div>
+                        <div class="spacing-item">
+                            <div class="spacing-box" style="width: 60px;"></div>
+                            <span>p-3: 30px</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <h3>Display & Layout</h3>
+                    <p>Flexbox and layout utilities</p>
+                    <div class="example-box">
+                        chai-flex<br>
+                        chai-flexDir-column<br>
+                        chai-items-center<br>
+                        chai-justify-between
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <h3>Responsive Design</h3>
+                    <p>Mobile-first approach</p>
+                    <div class="example-box">
+                        chai-w-100<br>
+                        chai-maxW-80<br>
+                        chai-h-auto<br>
+                        chai-minH-5
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <h3>Effects & Transitions</h3>
+                    <p>Smooth interactions</p>
+                    <div class="example-box">
+                        opacity: 0-100<br>
+                        transition: timing<br>
+                        transform: scale<br>
+                        box-shadow: depth
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Properties Tab -->
+        <div id="properties" class="tab-content">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-dark);">Supported CSS Properties</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem;">Typography</h4>
+                    <div class="properties-grid">
+                        <div class="property-item">
+                            <strong>font</strong>
+                            <span>font-size</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>fw</strong>
+                            <span>font-weight</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>ff</strong>
+                            <span>font-family</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>lh</strong>
+                            <span>line-height</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>ta</strong>
+                            <span>text-align</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>td</strong>
+                            <span>text-decoration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem;">Colors & Backgrounds</h4>
+                    <div class="properties-grid">
+                        <div class="property-item">
+                            <strong>text</strong>
+                            <span>color</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>bg</strong>
+                            <span>background-color</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>bgImg</strong>
+                            <span>background-image</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>bgSize</strong>
+                            <span>background-size</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>bgPos</strong>
+                            <span>background-position</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>opacity</strong>
+                            <span>opacity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem;">Layout & Sizing</h4>
+                    <div class="properties-grid">
+                        <div class="property-item">
+                            <strong>d</strong>
+                            <span>display</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>w</strong>
+                            <span>width</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>h</strong>
+                            <span>height</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>flex</strong>
+                            <span>flexbox</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>gap</strong>
+                            <span>gap (flex)</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>justify</strong>
+                            <span>justify-content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem;">Spacing & Positioning</h4>
+                    <div class="properties-grid">
+                        <div class="property-item">
+                            <strong>m</strong>
+                            <span>margin</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>p</strong>
+                            <span>padding</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>top, left</strong>
+                            <span>positioning</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>border</strong>
+                            <span>border</span>
+                        </div>
+                        <div class="property-item">
+                            <strong>radius</strong>
+                            <span>border-radius</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playground Tab -->
+        <div id="playground" class="tab-content">
+            <div class="playground">
+                <h3>Interactive Property Playground</h3>
+                
+                <div class="playground-content">
+                    <!-- Controls -->
+                    <div class="control-section">
+                        <h4 style="color: var(--text-dark); margin-bottom: 1rem;">Customize Element</h4>
+
+                        <div class="control-group">
+                            <label class="control-label">Text Content</label>
+                            <input type="text" id="textContent" class="control-input" value="Chai Tailwind" placeholder="Enter text">
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Font Size (px)</label>
+                            <input type="number" id="fontSize" class="control-input" value="24" min="10" max="100">
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Font Weight</label>
+                            <select id="fontWeight" class="control-select">
+                                <option value="300">Light (300)</option>
+                                <option value="400" selected>Normal (400)</option>
+                                <option value="600">Semi-bold (600)</option>
+                                <option value="700">Bold (700)</option>
+                                <option value="900">Heavy (900)</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Text Color</label>
+                            <input type="color" id="textColor" class="color-picker" value="#2c3e50">
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Background Color</label>
+                            <input type="color" id="bgColor" class="color-picker" value="#e8f0f8">
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Padding (px)</label>
+                            <input type="number" id="padding" class="control-input" value="20" min="0" max="100">
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Border Radius (px)</label>
+                            <input type="number" id="borderRadius" class="control-input" value="8" min="0" max="50">
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Text Align</label>
+                            <select id="textAlign" class="control-select">
+                                <option value="left">Left</option>
+                                <option value="center" selected>Center</option>
+                                <option value="right">Right</option>
+                                <option value="justify">Justify</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Letter Spacing (px)</label>
+                            <input type="number" id="letterSpacing" class="control-input" value="0" min="-2" max="5" step="0.5">
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Opacity</label>
+                            <input type="range" id="opacity" class="control-input" value="100" min="0" max="100" step="5">
+                            <span id="opacityValue" style="color: var(--text-light); font-size: 0.85rem;">100%</span>
+                        </div>
+                    </div>
+
+                    <!-- Preview -->
+                    <div class="preview-section">
+                        <h4 style="color: var(--text-dark); margin-bottom: 1rem;">Live Preview</h4>
+                        <div class="preview-box">
+                            <div id="previewContent" class="preview-content" style="font-size: 24px; font-weight: 400; color: #2c3e50; background: #e8f0f8; padding: 20px; border-radius: 8px;">
+                                Chai Tailwind
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem;">
+                            <h4 style="color: var(--text-dark); margin-bottom: 1rem;">Generated Class</h4>
+                            <div class="code-block" id="generatedCode">
+chai-font-24<br>
+chai-fw-400<br>
+chai-text-&lt;color&gt;<br>
+chai-bg-&lt;color&gt;<br>
+chai-p-2<br>
+chai-radius-8
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p><strong>Chai Tailwind</strong> - A modern CSS framework for rapid UI development</p>
+        <p>Built with simplicity and elegance in mind</p>
+    </div>
 
     <script type="module" src="index.js"></script>
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.getAttribute('data-tab');
+                
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                document.getElementById(tabName).classList.add('active');
+                btn.classList.add('active');
+            });
+        });
+
+        // Playground functionality
+        const textContent = document.getElementById('textContent');
+        const fontSize = document.getElementById('fontSize');
+        const fontWeight = document.getElementById('fontWeight');
+        const textColor = document.getElementById('textColor');
+        const bgColor = document.getElementById('bgColor');
+        const padding = document.getElementById('padding');
+        const borderRadius = document.getElementById('borderRadius');
+        const textAlign = document.getElementById('textAlign');
+        const letterSpacing = document.getElementById('letterSpacing');
+        const opacity = document.getElementById('opacity');
+        const previewContent = document.getElementById('previewContent');
+        const generatedCode = document.getElementById('generatedCode');
+        const opacityValue = document.getElementById('opacityValue');
+
+        function updatePreview() {
+            previewContent.textContent = textContent.value;
+            previewContent.style.fontSize = fontSize.value + 'px';
+            previewContent.style.fontWeight = fontWeight.value;
+            previewContent.style.color = textColor.value;
+            previewContent.style.backgroundColor = bgColor.value;
+            previewContent.style.padding = padding.value + 'px';
+            previewContent.style.borderRadius = borderRadius.value + 'px';
+            previewContent.style.textAlign = textAlign.value;
+            previewContent.style.letterSpacing = letterSpacing.value + 'px';
+            previewContent.style.opacity = opacity.value / 100;
+
+            opacityValue.textContent = opacity.value + '%';
+
+            // Generate chai class representation
+            const fontSizeClass = Math.ceil(fontSize.value / 10);
+            const paddingClass = Math.ceil(padding.value / 10);
+            const radiusClass = borderRadius.value;
+
+            generatedCode.innerHTML = `<span style="color: #a8c5e0;">chai-font-${fontSizeClass}</span><br>
+<span style="color: #a8c5e0;">chai-fw-${fontWeight.value}</span><br>
+<span style="color: #a8c5e0;">chai-text-${textColor.value.replace('#', '')}</span><br>
+<span style="color: #a8c5e0;">chai-bg-${bgColor.value.replace('#', '')}</span><br>
+<span style="color: #a8c5e0;">chai-p-${paddingClass}</span><br>
+<span style="color: #a8c5e0;">chai-radius-${radiusClass}</span><br>
+<span style="color: #a8c5e0;">chai-ta-${textAlign.value}</span><br>
+<span style="color: #a8c5e0;">chai-opacity-${opacity.value}</span>`;
+        }
+
+        textContent.addEventListener('input', updatePreview);
+        fontSize.addEventListener('input', updatePreview);
+        fontWeight.addEventListener('change', updatePreview);
+        textColor.addEventListener('input', updatePreview);
+        bgColor.addEventListener('input', updatePreview);
+        padding.addEventListener('input', updatePreview);
+        borderRadius.addEventListener('input', updatePreview);
+        textAlign.addEventListener('change', updatePreview);
+        letterSpacing.addEventListener('input', updatePreview);
+        opacity.addEventListener('input', updatePreview);
+
+        // Initial preview
+        updatePreview();
+    </script>
 </body>
 </html>
